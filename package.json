@@ -1,0 +1,19 @@
+{
+  "name": "magpie-deepai-code-auth",
+  "version": "0.1.0",
+  "description": "Magpie/OpenCode provider plugin for DeepAI Code desktop accounts",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": ["index.mjs", "README.md", "test.mjs"],
+  "keywords": ["magpie", "opencode", "opencode-plugin", "provider", "deepai", "deepai-code", "auth"],
+  "license": "MIT",
+  "magpie": {
+    "name": "DeepAI Code",
+    "summary": {
+      "en": "DeepAI Code desktop sign-in, model discovery, and OpenAI-compatible routing",
+      "zh": "DeepAI Code 桌面登录、模型发现和 OpenAI 兼容路由"
+    },
+    "icon": "https://deepai.org/favicon.ico",
+    "maxConcurrency": 1
+  }
+}
