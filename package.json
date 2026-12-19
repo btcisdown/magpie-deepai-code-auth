@@ -13,7 +13,7 @@
       "en": "DeepAI Code desktop sign-in, model discovery, and OpenAI-compatible routing",
       "zh": "DeepAI Code 桌面登录、模型发现和 OpenAI 兼容路由"
     },
-    "icon": "https://deepai.org/favicon.ico",
+    "icon": "https://deepai.org/static/images/app-icon-512.png",
     "maxConcurrency": 1
   }
 }
