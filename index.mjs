@@ -7,7 +7,7 @@ const BASE = "https://api.deepai.org/deepai_code"
 const AUTH = `${BASE}/desktop_auth/`
 const EXCHANGE = `${BASE}/desktop_auth/exchange/`
 const NPM = "@ai-sdk/openai-compatible"
-const VERSION = "0.1.0"
+const VERSION = "0.1.1"
 const THEOS = "8"
 const CALLBACK_TIMEOUT = 5 * 60 * 1000
 const MAX_INPUT = 2 * 1024 * 1024
@@ -107,26 +107,6 @@ async function authorizeDeepAI(signal) {
   }
 }
 
-function transcript(messages) {
-  if (!Array.isArray(messages) || messages.length < 1 || messages.length > 256) throw new Error("messages must be a non-empty array")
-  let length = 0
-  const result = []
-  for (const message of messages) {
-    const role = message?.role
-    if (!["system", "user", "assistant", "tool"].includes(role)) throw new Error("Unsupported message role")
-    let content
-    if (message.tool_calls) content = `[Previous tool calls were not executed by DeepAI Code.]\n${JSON.stringify(message.tool_calls)}`
-    else if (role === "tool") content = `[Previous tool result; DeepAI Code cannot execute native tools through this adapter.]\n${String(message.content ?? "")}`
-    else if (typeof message.content === "string") content = message.content
-    else if (Array.isArray(message.content)) content = message.content.map((part) => { if (part?.type !== "text" || typeof part.text !== "string") throw new Error("Only text content is supported"); return part.text }).join("\n")
-    else throw new Error("Text message content is required")
-    length += content.length
-    if (length > 1_048_576) throw new Error("Conversation text exceeds 1 MiB")
-    result.push({ role: role === "tool" ? "assistant" : role, content })
-  }
-  return result
-}
-
 function modelMap(ids = Object.keys(MODEL_DEFS)) { return Object.fromEntries(ids.filter((id) => MODEL_DEFS[id]).map((id) => [id, modelDefs()[id]])) }
 
 function rewriteHeaders(init, key, instance) {
@@ -158,4 +138,4 @@ export default async function DeepAIPlugin() {
   }
 }
 
-export const _internal = { modelDefs, modelMap, transcript, rewriteHeaders }
+export const _internal = { modelDefs, modelMap, rewriteHeaders }

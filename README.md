@@ -5,7 +5,7 @@ Magpie/OpenCode provider plugin for DeepAI Code's desktop account lane.
 ## Install from GitHub
 
 ```powershell
-magpie plugin add github:btcisdown/magpie-deepai-code-auth#v0.1.0
+magpie plugin add github:btcisdown/magpie-deepai-code-auth#v0.1.1
 magpie plugin login deepai-code
 ```
 
@@ -31,9 +31,9 @@ Credentials stay in Magpie's plugin auth store. The plugin does not read browser
 - 26 DeepAI Code models from the shipped desktop profile.
 - OpenAI-compatible chat completions through `https://api.deepai.org/deepai_code`.
 - Streaming and non-streaming responses.
+- Native OpenAI `tools`, `tool_choice`, `tool_calls`, and `tool` result messages passed through unchanged so OpenCode/Magpie can execute tool calls locally and modify files on the PC.
 - Reasoning variants: `none`, `low`, `medium`, and `high` where DeepAI exposes them.
-- Historical tool-call and tool-result context flattened into text. Native tool support remains disabled in the adapter.
-- Image input is advertised because DeepAI Code models accept it; request translation currently accepts text blocks only and fails clearly on image parts.
+- Image content parts are passed through to DeepAI models. The catalog advertises image input for every model.
 
 ## Checks
 
