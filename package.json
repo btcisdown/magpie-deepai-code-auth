@@ -1,6 +1,6 @@
 {
   "name": "magpie-deepai-code-auth",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Magpie/OpenCode provider plugin for DeepAI Code desktop accounts",
   "type": "module",
   "main": "./index.mjs",

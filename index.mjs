@@ -130,7 +130,7 @@ export default async function DeepAIPlugin() {
     config: async (cfg) => { cfg.provider ??= {}; cfg.provider[PROVIDER] ??= { name: PROVIDER_NAME, npm: NPM, api: BASE, models: modelMap() } },
     auth: {
       provider: PROVIDER,
-      icon: "https://deepai.org/favicon.ico",
+      icon: "https://deepai.org/static/images/app-icon-512.png",
       methods: [{ type: "oauth", label: "Sign in with DeepAI Code", async authorize(_inputs, { signal } = {}) { return authorizeDeepAI(signal) } }],
       loader: async (getAuth) => ({ baseURL: BASE, fetch: (input, init) => deepAIPluginFetch(getAuth, input, init) }),
     },
