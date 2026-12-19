@@ -5,7 +5,7 @@ Magpie/OpenCode provider plugin for DeepAI Code's desktop account lane.
 ## Install from GitHub
 
 ```powershell
-magpie plugin add github:btcisdown/magpie-deepai-code-auth#v0.1.1
+magpie plugin add github:btcisdown/magpie-deepai-code-auth#v0.1.2
 magpie plugin login deepai-code
 ```
 
@@ -28,12 +28,13 @@ Credentials stay in Magpie's plugin auth store. The plugin does not read browser
 
 ## Supported behavior
 
-- 26 DeepAI Code models from the shipped desktop profile.
+- 27 DeepAI Code models from the shipped desktop profile. Magpie can show fewer models when its gateway limits how many entries a plugin may list, so the verified free-lane tool-capable models (`deepseek-v4.1-flash`, `qwen-3.8-flash`, `gpt-6-luna`) are kept near the top of the catalog.
 - OpenAI-compatible chat completions through `https://api.deepai.org/deepai_code`.
 - Streaming and non-streaming responses.
 - Native OpenAI `tools`, `tool_choice`, `tool_calls`, and `tool` result messages passed through unchanged so OpenCode/Magpie can execute tool calls locally and modify files on the PC.
 - Reasoning variants: `none`, `low`, `medium`, and `high` where DeepAI exposes them.
 - Image content parts are passed through to DeepAI models. The catalog advertises image input for every model.
+- Upstream availability errors pass through with DeepAI's message: HTTP 403 `machine_required` means the free daily Theos are unavailable, and HTTP 400 `model_not_found` means that model alias is not served on the endpoint. Restarting sign-in or retrying later is safe; no purchase or top-up is attempted.
 
 ## Checks
 

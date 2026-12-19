@@ -7,13 +7,15 @@ const BASE = "https://api.deepai.org/deepai_code"
 const AUTH = `${BASE}/desktop_auth/`
 const EXCHANGE = `${BASE}/desktop_auth/exchange/`
 const NPM = "@ai-sdk/openai-compatible"
-const VERSION = "0.1.1"
+const VERSION = "0.1.2"
 const THEOS = "8"
 const CALLBACK_TIMEOUT = 5 * 60 * 1000
 const MAX_INPUT = 2 * 1024 * 1024
 
 const MODEL_DEFS = {
   "deepseek-v4.1-flash": ["DeepSeek V4.1 Flash 1017", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
+  "qwen-3.8-flash": ["Qwen 3.8 Flash", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
+  "gpt-6-luna": ["GPT-6 Luna", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
   "glm-5.3-flash": ["GLM 5.3 Flash", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
   "glm-5.3": ["GLM 5.3", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
   "claude-opus-5-5": ["Claude Opus 5.5", 320_000, 64_000, true, ["none", "low", "medium", "high"]],
@@ -25,7 +27,6 @@ const MODEL_DEFS = {
   "gemini-4-hydrogen": ["Gemini 4 Hydrogen", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
   "glyph-cluster": ["Glyph Cluster", 256_000, 131_072, true, ["none", "low", "medium", "high"]],
   "gpt-6-astra": ["GPT-6 Astra", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
-  "gpt-6-luna": ["GPT-6 Luna", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
   "gpt-6.1-sol": ["GPT-6.1 Sol", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
   "gpt-6.1-terra": ["GPT-6.1 Terra", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
   "kimi-k3": ["Kimi K3", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
@@ -37,7 +38,6 @@ const MODEL_DEFS = {
   "muse-ember": ["Muse Ember", 320_000, 131_072, true, ["none", "low", "medium", "high", "max"]],
   "muse-spark-1.3": ["Muse Spark 1.3", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
   "muse-wonder": ["Muse Wonder", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
-  "qwen-3.8-flash": ["Qwen 3.8 Flash", 320_000, 128_000, true, ["none", "low", "medium", "high"]],
   "qwen-3.8-max-prime": ["Qwen 3.8 Max Prime", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
   "solar-mini-4": ["Solar Mini 4", 320_000, 131_072, true, ["none", "low", "medium", "high"]],
 }
